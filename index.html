@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visor Imperial Chino - ElevenLabs + Marco 🐉</title>
+  <title>Estudio Imperial TTS IA 🐉</title>
+  <script src="https://js.puter.com/v2/"></script>
   <style>
     :root {
       --bg: #140303;
@@ -27,11 +28,10 @@
     body {
       background: radial-gradient(circle at top, #380707 0%, var(--bg) 100%);
       color: var(--text);
-      height: 100dvh;
+      min-height: 100dvh;
       display: flex;
-      flex-direction: column;
-      padding: 0.65rem;
-      overflow: hidden;
+      justify-content: center;
+      padding: 0.75rem;
     }
 
     @keyframes imperialGlow {
@@ -50,161 +50,122 @@
       55%, 100% { left: 140%; }
     }
 
-    .browser-frame {
-      flex: 1;
+    .imperial-frame {
+      width: 100%;
+      max-width: 640px;
       display: flex;
       flex-direction: column;
       background-color: var(--frame-bg);
       border: 2px solid var(--gold);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       animation: imperialGlow 3.2s ease-in-out infinite;
     }
 
     .imperial-header {
       background: linear-gradient(90deg, #450a0a 0%, #7f1d1d 50%, #450a0a 100%);
-      padding: 0.32rem 0.75rem;
+      padding: 0.45rem 0.85rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--gold-soft);
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--gold-bright);
     }
 
-    .tabs-bar {
-      background-color: #200404;
-      padding: 0.38rem 0.6rem 0 0.6rem;
+    .content {
+      padding: 1rem;
       display: flex;
-      align-items: center;
-      gap: 0.35rem;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--gold-soft);
-      scrollbar-width: none;
-    }
-
-    .tabs-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-item {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: #360808;
-      border: 1px solid var(--gold-soft);
-      border-bottom: none;
-      color: var(--muted);
-      padding: 0.38rem 0.6rem;
-      border-radius: 10px 10px 0 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      max-width: 155px;
-      flex-shrink: 0;
-    }
-
-    .tab-item.active {
-      background: linear-gradient(180deg, #5c0f0f 0%, #4c0b0b 100%);
-      color: var(--gold-bright);
-      border-color: var(--gold-bright);
-      box-shadow: 0 -2px 8px rgba(245, 158, 11, 0.25);
-    }
-
-    .tab-title {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .tab-close {
-      background: transparent;
-      border: none;
-      color: inherit;
-      font-size: 0.85rem;
-      line-height: 1;
-      padding: 0.1rem 0.25rem;
-      border-radius: 4px;
-      cursor: pointer;
-      opacity: 0.75;
-    }
-
-    .new-tab-btn {
-      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-      color: #290707;
-      border: 1px solid var(--gold-bright);
-      border-radius: 8px;
-      padding: 0.25rem 0.55rem;
-      font-size: 0.9rem;
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
-      margin-bottom: 0.22rem;
-    }
-
-    .toolbar {
-      background: linear-gradient(180deg, #4c0b0b 0%, var(--bar-bg) 100%);
-      padding: 0.52rem 0.7rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      border-bottom: 1px solid var(--gold-soft);
-      width: 100%;
-    }
-
-    .emblem {
-      font-size: 1.15rem;
-      flex-shrink: 0;
-    }
-
-    .url-box {
+      flex-direction: column;
+      gap: 0.9rem;
       flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      min-width: 0;
     }
 
-    input[type="text"], input[type="password"], select, textarea {
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    select, textarea {
+      width: 100%;
       background-color: #1c0404;
       border: 1px solid var(--gold-soft);
       color: var(--text);
-      padding: 0.5rem 0.65rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .url-box input[type="text"] {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-    }
-
-    input:focus, select:focus, textarea:focus {
+    select:focus, textarea:focus {
       border-color: var(--gold-bright);
       box-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
     }
 
-    button.action-btn {
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    textarea::placeholder {
+      color: #b45309;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    button.primary-btn {
+      flex: 1;
       background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
       color: #290707;
       border: 1px solid var(--gold-bright);
-      padding: 0.5rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.45);
+      transition: transform 0.15s;
     }
 
-    .shine-btn::after {
+    button.primary-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button.primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.primary-btn::after {
       content: "";
       position: absolute;
       top: 0;
@@ -216,228 +177,295 @@
       animation: goldShine 3s infinite;
     }
 
-    .btn-icon {
+    button.secondary-btn {
       background: #5c0f0f;
       border: 1px solid var(--gold-soft);
       color: var(--gold-bright);
-      padding: 0.5rem 0.58rem;
-      border-radius: 8px;
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    button.secondary-btn:hover {
+      background: #7f1d1d;
+    }
+
+    .status-box {
       font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .presets {
-      background-color: #290606;
-      padding: 0.42rem 0.7rem;
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      border-bottom: 1px solid var(--gold-soft);
-      scrollbar-width: none;
-    }
-
-    .presets::-webkit-scrollbar {
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
       display: none;
+      line-height: 1.4;
     }
 
-    .preset-chip {
-      background: rgba(185, 28, 28, 0.35);
-      border: 1px solid var(--gold-soft);
-      color: var(--text);
-      padding: 0.26rem 0.65rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .preset-chip:hover {
-      background: rgba(245, 158, 11, 0.28);
-      border-color: var(--gold-bright);
-    }
-
-    .viewport {
-      flex: 1;
-      position: relative;
-      background-color: #1c0404;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    .tab-view {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: none;
-    }
-
-    .tab-view.active {
+    .status-box.info {
       display: block;
-    }
-
-    iframe.tab-frame {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background: #ffffff;
-    }
-
-    /* Panel integrado de ElevenLabs API */
-    .el-panel {
-      height: 100%;
-      overflow-y: auto;
-      padding: 1rem;
-      background: radial-gradient(circle at top, #380707 0%, #1c0404 100%);
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .el-card {
-      background: rgba(59, 9, 9, 0.7);
-      border: 1px solid var(--gold-soft);
-      border-radius: 12px;
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .el-title {
-      font-size: 0.95rem;
-      font-weight: 800;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--gold);
       color: var(--gold-bright);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    .el-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-
-    .el-field label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .el-field input, .el-field select, .el-field textarea {
-      width: 100%;
-    }
-
-    .el-field textarea {
-      min-height: 105px;
-      resize: vertical;
-      line-height: 1.45;
-    }
-
-    .el-row {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .el-status {
-      font-size: 0.8rem;
-      padding: 0.55rem 0.75rem;
-      border-radius: 8px;
-      display: none;
-    }
-
-    .el-status.error {
+    .status-box.error {
       display: block;
       background: rgba(220, 38, 38, 0.25);
       border: 1px solid #ef4444;
       color: #fecaca;
     }
 
-    .el-status.info {
-      display: block;
-      background: rgba(245, 158, 11, 0.2);
-      border: 1px solid var(--gold);
-      color: var(--gold-bright);
-    }
-
-    .el-player {
+    .player-card {
+      background: rgba(59, 9, 9, 0.75);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 0.85rem;
       display: none;
       flex-direction: column;
-      gap: 0.6rem;
-      padding-top: 0.5rem;
-      border-top: 1px solid var(--gold-soft);
+      gap: 0.7rem;
     }
 
-    .el-player audio {
-      width: 100%;
-      height: 38px;
-    }
-
-    .el-download {
-      text-align: center;
-      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
-      color: #290707;
-      text-decoration: none;
-      font-weight: 800;
-      padding: 0.55rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-
-    .notice {
-      background-color: #240505;
-      color: var(--muted);
-      font-size: 0.74rem;
-      padding: 0.38rem 0.75rem;
+    .player-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      border-top: 1px solid var(--gold-soft);
     }
 
-    #statusText {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
     }
 
-    .notice a {
-      color: var(--gold-bright);
+    .download-btn {
+      text-align: center;
+      display: block;
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #290707;
+      border: 1px solid var(--gold-bright);
       text-decoration: none;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-weight: 800;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
     }
 
-    @media (max-width: 400px) {
-      button.action-btn {
-        padding: 0.48rem 0.62rem;
-        font-size: 0.8rem;
-      }
-      .btn-icon {
-        padding: 0.48rem 0.5rem;
-      }
+    .imperial-footer {
+      background-color: #200404;
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--gold-soft);
     }
   </style>
 </head>
 <body>
 
-<div class="browser-frame">
+<div class="imperial-frame">
+  <!-- Cabecera Imperial -->
   <div class="imperial-header">
     <span>🏮 龍騰盛世</span>
-    <span>🐉 VISOR IMPERIAL 🏮</span>
+    <span>🐉 ESTUDIO TTS IA 🏮</span>
     <span>福星高照 🧧</span>
   </div>
 
-  <div class="tabs-bar" id="tabsBar">
-    <button type="button" class="new-tab-btn" id="newTabBtn" title="Nueva pestaña">＋</button>
+  <div class="content">
+    <!-- Selector de Motor IA y Voz -->
+    <div class="grid-2">
+      <div class="field">
+        <label for="providerSelect">🏯 Motor de IA (Sin API Key)</label>
+        <select id="providerSelect">
+          <option value="openai">OpenAI IA (Multilingüe Ultra Natural)</option>
+          <option value="aws-polly">Amazon Polly Neuronal (Multilingüe)</option>
+          <option value="elevenlabs">ElevenLabs IA (Multilingüe v2)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="voiceSelect">🧧 Voz / Idioma</label>
+        <select id="voiceSelect"></select>
+      </div>
+    </div>
+
+    <!-- Área de texto -->
+    <div class="field">
+      <label for="textInput">📜 Texto a convertir en voz (Chino, Español, Inglés, Francés...)</label>
+      <textarea id="textInput" placeholder="Escribe aquí en cualquier idioma... Ejemplo: 你好！欢迎來到我的语音工作室。"></textarea>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="actions">
+      <button type="button" id="generateBtn" class="primary-btn">🐉 Generar Voz con IA</button>
+      <button type="button" id="clearBtn" class="secondary-btn" title="Limpiar texto">🧹 Limpiar</button>
+    </div>
+
+    <!-- Mensajes de estado -->
+    <div id="statusBox" class="status-box"></div>
+
+    <!-- Reproductor y descarga -->
+    <div id="playerCard" class="player-card">
+      <div class="player-header">
+        <span>🏮 Audio Generado</span>
+        <span id="audioMeta">Listo</span>
+      </div>
+      <audio id="audioPlayer" controls playsinline></audio>
+      <a id="downloadBtn" class="download-btn" download="voz_imperial_ia.mp3">📥 Descargar Audio MP3</a>
+    </div>
+  </div>
+
+  <!-- Pie Imperial -->
+  <div class="imperial-footer">
+    <span>🐉 Sin API Key · Multilingüe</span>
+    <span>🧧 Impulsado por Puter IA</span>
+  </div>
+</div>
+
+<script>
+  const VOICES_CONFIG = {
+    "openai": [
+      { id: "nova", name: "Nova (Femenina - Multilingüe)" },
+      { id: "shimmer", name: "Shimmer (Femenina - Suave)" },
+      { id: "alloy", name: "Alloy (Neutra - Equilibrada)" },
+      { id: "echo", name: "Echo (Masculina - Clara)" },
+      { id: "onyx", name: "Onyx (Masculina - Profunda)" },
+      { id: "fable", name: "Fable (Expresiva - Narración)" }
+    ],
+    "aws-polly": [
+      { id: "Zhiyu", name: "🇨🇳 Zhiyu (Chino Mandarín - Femenina)", lang: "cmn-CN", engine: "neural" },
+      { id: "Lucia", name: "🇪🇸 Lucia (Español España - Femenina)", lang: "es-ES", engine: "neural" },
+      { id: "Mia", name: "🇲🇽 Mia (Español México - Femenina)", lang: "es-MX", engine: "neural" },
+      { id: "Lupe", name: "🇺🇸 Lupe (Español EE.UU. - Femenina)", lang: "es-US", engine: "neural" },
+      { id: "Sergio", name: "🇪🇸 Sergio (Español - Masculina)", lang: "es-ES", engine: "neural" },
+      { id: "Lea", name: "🇫🇷 Lea (Francés - Femenina)", lang: "fr-FR", engine: "neural" },
+      { id: "Joanna", name: "🇺🇸 Joanna (Inglés - Femenina)", lang: "en-US", engine: "neural" },
+      { id: "Kazuha", name: "🇯🇵 Kazuha (Japonés - Femenina)", lang: "ja-JP", engine: "neural" },
+      { id: "Seoyeon", name: "🇰🇷 Seoyeon (Coreano - Femenina)", lang: "ko-KR", engine: "neural" }
+    ],
+    "elevenlabs": [
+      { id: "21m00Tcm4TlvDq8ikWAM", name: "Rachel (Femenina - Multilingüe)", model: "eleven_multilingual_v2" },
+      { id: "EXAVITQu4vr4xnSDxMaL", name: "Bella (Femenina - Suave)", model: "eleven_multilingual_v2" },
+      { id: "AZnzlk1XvdvUeBnXmlld", name: "Domi (Femenina - Expresiva)", model: "eleven_multilingual_v2" },
+      { id: "ErXwobaYiN019PkySvjV", name: "Antoni (Masculina - Clara)", model: "eleven_multilingual_v2" },
+      { id: "TxGEqnHWrfWFTfGW9XjX", name: "Josh (Masculina - Profunda)", model: "eleven_multilingual_v2" }
+    ]
+  };
+
+  const providerSelect = document.getElementById("providerSelect");
+  const voiceSelect = document.getElementById("voiceSelect");
+  const textInput = document.getElementById("textInput");
+  const generateBtn = document.getElementById("generateBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const statusBox = document.getElementById("statusBox");
+  const playerCard = document.getElementById("playerCard");
+  const audioPlayer = document.getElementById("audioPlayer");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const audioMeta = document.getElementById("audioMeta");
+
+  let currentBlobUrl = null;
+
+  function populateVoices() {
+    const provider = providerSelect.value;
+    voiceSelect.innerHTML = "";
+    VOICES_CONFIG[provider].forEach((v, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = v.name;
+      voiceSelect.appendChild(opt);
+    });
+  }
+
+  providerSelect.addEventListener("change", populateVoices);
+  populateVoices();
+
+  clearBtn.addEventListener("click", () => {
+    textInput.value = "";
+    textInput.focus();
+  });
+
+  function showStatus(msg, type = "info") {
+    statusBox.textContent = msg;
+    statusBox.className = "status-box " + type;
+  }
+
+  function hideStatus() {
+    statusBox.style.display = "none";
+    statusBox.className = "status-box";
+  }
+
+  generateBtn.addEventListener("click", async () => {
+    const text = textInput.value.trim();
+    if (!text) {
+      showStatus("🐉 Escribe algún texto antes de generar la voz.", "error");
+      return;
+    }
+
+    if (typeof puter === "undefined" || !puter.ai) {
+      showStatus("Error: No se pudo cargar el motor Puter.js. Verifica tu conexión a internet.", "error");
+      return;
+    }
+
+    const provider = providerSelect.value;
+    const voiceObj = VOICES_CONFIG[provider][parseInt(voiceSelect.value, 10)];
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = "⏳ Sintetizando voz IA...";
+    showStatus("🏮 Conectando con la IA (si es tu primer uso, acepta el acceso gratuito en la ventana emergente)...", "info");
+
+    try {
+      const options = {
+        provider: provider,
+        voice: voiceObj.id
+      };
+
+      if (provider === "openai") {
+        options.model = "gpt-4o-mini-tts";
+      } else if (provider === "aws-polly") {
+        options.engine = voiceObj.engine || "neural";
+        if (voiceObj.lang) options.language = voiceObj.lang;
+      } else if (provider === "elevenlabs") {
+        options.model = voiceObj.model || "eleven_multilingual_v2";
+      }
+
+      const audioResult = await puter.ai.txt2speech(text, options);
+
+      if (!audioResult || !audioResult.src) {
+        throw new Error("No se recibió audio del servidor.");
+      }
+
+      // Convertir el src (data URL o blob URL) a Blob descargable
+      const res = await fetch(audioResult.src);
+      const blob = await res.blob();
+
+      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+      currentBlobUrl = URL.createObjectURL(blob);
+
+      audioPlayer.src = currentBlobUrl;
+      downloadBtn.href = currentBlobUrl;
+      downloadBtn.download = `tts_imperial_${voiceObj.id}_${Date.now()}.mp3`;
+      audioMeta.textContent = voiceObj.name;
+
+      playerCard.style.display = "flex";
+      hideStatus();
+
+      audioPlayer.play().catch(() => {});
+    } catch (err) {
+      const msg = (err && err.message) ? err.message : JSON.stringify(err);
+      showStatus("Error al generar audio: " + msg, "error");
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = "🐉 Generar Voz con IA";
+    }
+  });
+</script>
+
+</body>
+</html>title="Nueva pestaña">＋</button>
   </div>
 
   <div class="toolbar">
