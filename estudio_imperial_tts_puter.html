@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudio Imperial TTS IA 🐉</title>
+  <script src="https://js.puter.com/v2/"></script>
+  <style>
+    :root {
+      --bg: #140303;
+      --frame-bg: #260707;
+      --bar-bg: #3b0909;
+      --gold: #f59e0b;
+      --gold-bright: #fde047;
+      --gold-soft: rgba(245, 158, 11, 0.42);
+      --red-imperial: #b91c1c;
+      --text: #fef3c7;
+      --muted: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #380707 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 0.75rem;
+    }
+
+    @keyframes imperialGlow {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(245, 158, 11, 0.45), 0 0 28px rgba(220, 38, 38, 0.35), inset 0 0 12px rgba(253, 224, 71, 0.14);
+        border-color: #d97706;
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(253, 224, 71, 0.8), 0 0 44px rgba(220, 38, 38, 0.55), inset 0 0 18px rgba(253, 224, 71, 0.28);
+        border-color: #fde047;
+      }
+    }
+
+    @keyframes goldShine {
+      0% { left: -120%; }
+      55%, 100% { left: 140%; }
+    }
+
+    .imperial-frame {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--frame-bg);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      animation: imperialGlow 3.2s ease-in-out infinite;
+    }
+
+    .imperial-header {
+      background: linear-gradient(90deg, #450a0a 0%, #7f1d1d 50%, #450a0a 100%);
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gold-soft);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+    }
+
+    .content {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      flex: 1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    select, textarea {
+      width: 100%;
+      background-color: #1c0404;
+      border: 1px solid var(--gold-soft);
+      color: var(--text);
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus, textarea:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    textarea::placeholder {
+      color: #b45309;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    button.primary-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #290707;
+      border: 1px solid var(--gold-bright);
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(245, 158, 11, 0.45);
+      transition: transform 0.15s;
+    }
+
+    button.primary-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button.primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.primary-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-22deg);
+      animation: goldShine 3s infinite;
+    }
+
+    button.secondary-btn {
+      background: #5c0f0f;
+      border: 1px solid var(--gold-soft);
+      color: var(--gold-bright);
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    button.secondary-btn:hover {
+      background: #7f1d1d;
+    }
+
+    .status-box {
+      font-size: 0.84rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      display: none;
+      line-height: 1.4;
+    }
+
+    .status-box.info {
+      display: block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .status-box.error {
+      display: block;
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+
+    .player-card {
+      background: rgba(59, 9, 9, 0.75);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 0.85rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .player-header {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
+    }
+
+    .download-btn {
+      text-align: center;
+      display: block;
+      background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      color: #290707;
+      border: 1px solid var(--gold-bright);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .imperial-footer {
+      background-color: #200404;
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--gold-soft);
+    }
+  </style>
+</head>
+<body>
+
+<div class="imperial-frame">
+  <!-- Cabecera Imperial -->
+  <div class="imperial-header">
+    <span>🏮 龍騰盛世</span>
+    <span>🐉 ESTUDIO TTS IA 🏮</span>
+    <span>福星高照 🧧</span>
+  </div>
+
+  <div class="content">
+    <!-- Selector de Motor IA y Voz -->
+    <div class="grid-2">
+      <div class="field">
+        <label for="providerSelect">🏯 Motor de IA (Sin API Key)</label>
+        <select id="providerSelect">
+          <option value="openai">OpenAI IA (Multilingüe Ultra Natural)</option>
+          <option value="aws-polly">Amazon Polly Neuronal (Multilingüe)</option>
+          <option value="elevenlabs">ElevenLabs IA (Multilingüe v2)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="voiceSelect">🧧 Voz / Idioma</label>
+        <select id="voiceSelect"></select>
+      </div>
+    </div>
+
+    <!-- Área de texto -->
+    <div class="field">
+      <label for="textInput">📜 Texto a convertir en voz (Chino, Español, Inglés, Francés...)</label>
+      <textarea id="textInput" placeholder="Escribe aquí en cualquier idioma... Ejemplo: 你好！欢迎來到我的语音工作室。"></textarea>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="actions">
+      <button type="button" id="generateBtn" class="primary-btn">🐉 Generar Voz con IA</button>
+      <button type="button" id="clearBtn" class="secondary-btn" title="Limpiar texto">🧹 Limpiar</button>
+    </div>
+
+    <!-- Mensajes de estado -->
+    <div id="statusBox" class="status-box"></div>
+
+    <!-- Reproductor y descarga -->
+    <div id="playerCard" class="player-card">
+      <div class="player-header">
+        <span>🏮 Audio Generado</span>
+        <span id="audioMeta">Listo</span>
+      </div>
+      <audio id="audioPlayer" controls playsinline></audio>
+      <a id="downloadBtn" class="download-btn" download="voz_imperial_ia.mp3">📥 Descargar Audio MP3</a>
+    </div>
+  </div>
+
+  <!-- Pie Imperial -->
+  <div class="imperial-footer">
+    <span>🐉 Sin API Key · Multilingüe</span>
+    <span>🧧 Impulsado por Puter IA</span>
+  </div>
+</div>
+
+<script>
+  const VOICES_CONFIG = {
+    "openai": [
+      { id: "nova", name: "Nova (Femenina - Multilingüe)" },
+      { id: "shimmer", name: "Shimmer (Femenina - Suave)" },
+      { id: "alloy", name: "Alloy (Neutra - Equilibrada)" },
+      { id: "echo", name: "Echo (Masculina - Clara)" },
+      { id: "onyx", name: "Onyx (Masculina - Profunda)" },
+      { id: "fable", name: "Fable (Expresiva - Narración)" }
+    ],
+    "aws-polly": [
+      { id: "Zhiyu", name: "🇨🇳 Zhiyu (Chino Mandarín - Femenina)", lang: "cmn-CN", engine: "neural" },
+      { id: "Lucia", name: "🇪🇸 Lucia (Español España - Femenina)", lang: "es-ES", engine: "neural" },
+      { id: "Mia", name: "🇲🇽 Mia (Español México - Femenina)", lang: "es-MX", engine: "neural" },
+      { id: "Lupe", name: "🇺🇸 Lupe (Español EE.UU. - Femenina)", lang: "es-US", engine: "neural" },
+      { id: "Sergio", name: "🇪🇸 Sergio (Español - Masculina)", lang: "es-ES", engine: "neural" },
+      { id: "Lea", name: "🇫🇷 Lea (Francés - Femenina)", lang: "fr-FR", engine: "neural" },
+      { id: "Joanna", name: "🇺🇸 Joanna (Inglés - Femenina)", lang: "en-US", engine: "neural" },
+      { id: "Kazuha", name: "🇯🇵 Kazuha (Japonés - Femenina)", lang: "ja-JP", engine: "neural" },
+      { id: "Seoyeon", name: "🇰🇷 Seoyeon (Coreano - Femenina)", lang: "ko-KR", engine: "neural" }
+    ],
+    "elevenlabs": [
+      { id: "21m00Tcm4TlvDq8ikWAM", name: "Rachel (Femenina - Multilingüe)", model: "eleven_multilingual_v2" },
+      { id: "EXAVITQu4vr4xnSDxMaL", name: "Bella (Femenina - Suave)", model: "eleven_multilingual_v2" },
+      { id: "AZnzlk1XvdvUeBnXmlld", name: "Domi (Femenina - Expresiva)", model: "eleven_multilingual_v2" },
+      { id: "ErXwobaYiN019PkySvjV", name: "Antoni (Masculina - Clara)", model: "eleven_multilingual_v2" },
+      { id: "TxGEqnHWrfWFTfGW9XjX", name: "Josh (Masculina - Profunda)", model: "eleven_multilingual_v2" }
+    ]
+  };
+
+  const providerSelect = document.getElementById("providerSelect");
+  const voiceSelect = document.getElementById("voiceSelect");
+  const textInput = document.getElementById("textInput");
+  const generateBtn = document.getElementById("generateBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const statusBox = document.getElementById("statusBox");
+  const playerCard = document.getElementById("playerCard");
+  const audioPlayer = document.getElementById("audioPlayer");
+  const downloadBtn = document.getElementById("downloadBtn");
+  const audioMeta = document.getElementById("audioMeta");
+
+  let currentBlobUrl = null;
+
+  function populateVoices() {
+    const provider = providerSelect.value;
+    voiceSelect.innerHTML = "";
+    VOICES_CONFIG[provider].forEach((v, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = v.name;
+      voiceSelect.appendChild(opt);
+    });
+  }
+
+  providerSelect.addEventListener("change", populateVoices);
+  populateVoices();
+
+  clearBtn.addEventListener("click", () => {
+    textInput.value = "";
+    textInput.focus();
+  });
+
+  function showStatus(msg, type = "info") {
+    statusBox.textContent = msg;
+    statusBox.className = "status-box " + type;
+  }
+
+  function hideStatus() {
+    statusBox.style.display = "none";
+    statusBox.className = "status-box";
+  }
+
+  generateBtn.addEventListener("click", async () => {
+    const text = textInput.value.trim();
+    if (!text) {
+      showStatus("🐉 Escribe algún texto antes de generar la voz.", "error");
+      return;
+    }
+
+    if (typeof puter === "undefined" || !puter.ai) {
+      showStatus("Error: No se pudo cargar el motor Puter.js. Verifica tu conexión a internet.", "error");
+      return;
+    }
+
+    const provider = providerSelect.value;
+    const voiceObj = VOICES_CONFIG[provider][parseInt(voiceSelect.value, 10)];
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = "⏳ Sintetizando voz IA...";
+    showStatus("🏮 Conectando con la IA (si es tu primer uso, acepta el acceso gratuito en la ventana emergente)...", "info");
+
+    try {
+      const options = {
+        provider: provider,
+        voice: voiceObj.id
+      };
+
+      if (provider === "openai") {
+        options.model = "gpt-4o-mini-tts";
+      } else if (provider === "aws-polly") {
+        options.engine = voiceObj.engine || "neural";
+        if (voiceObj.lang) options.language = voiceObj.lang;
+      } else if (provider === "elevenlabs") {
+        options.model = voiceObj.model || "eleven_multilingual_v2";
+      }
+
+      const audioResult = await puter.ai.txt2speech(text, options);
+
+      if (!audioResult || !audioResult.src) {
+        throw new Error("No se recibió audio del servidor.");
+      }
+
+      // Convertir el src (data URL o blob URL) a Blob descargable
+      const res = await fetch(audioResult.src);
+      const blob = await res.blob();
+
+      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+      currentBlobUrl = URL.createObjectURL(blob);
+
+      audioPlayer.src = currentBlobUrl;
+      downloadBtn.href = currentBlobUrl;
+      downloadBtn.download = `tts_imperial_${voiceObj.id}_${Date.now()}.mp3`;
+      audioMeta.textContent = voiceObj.name;
+
+      playerCard.style.display = "flex";
+      hideStatus();
+
+      audioPlayer.play().catch(() => {});
+    } catch (err) {
+      const msg = (err && err.message) ? err.message : JSON.stringify(err);
+      showStatus("Error al generar audio: " + msg, "error");
+    } finally {
+      generateBtn.disabled = false;
+      generateBtn.textContent = "🐉 Generar Voz con IA";
+    }
+  });
+</script>
+
+</body>
+</html>
