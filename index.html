@@ -369,6 +369,7 @@
 
   <!-- Accesos rápidos -->
   <div class="presets">
+    <button type="button" class="preset-chip" data-url="https://elevenlabs.io/app/speech-synthesis/text-to-speech">🔥 ElevenLabs</button>
     <button type="button" class="preset-chip" data-url="https://voice-generator.pages.dev/">🐉 Kokoro TTS</button>
     <button type="button" class="preset-chip" data-url="https://ttsmaker.com/">🏮 TTSMaker</button>
     <button type="button" class="preset-chip" data-url="https://luvvoice.com/">🧧 Luvvoice</button>
@@ -381,11 +382,12 @@
   <!-- Barra inferior -->
   <div class="notice">
     <span id="statusText">🐉 Listo</span>
-    <a id="fallbackLink" href="https://voice-generator.pages.dev/" target="_blank" rel="noopener">Abrir directo ↗</a>
+    <a id="fallbackLink" href="https://elevenlabs.io/app/speech-synthesis/text-to-speech" target="_blank" rel="noopener">Abrir directo ↗</a>
   </div>
 </div>
 
 <script>
+  const ELEVENLABS_URL = "https://elevenlabs.io/app/speech-synthesis/text-to-speech";
   const tabsBar = document.getElementById("tabsBar");
   const newTabBtn = document.getElementById("newTabBtn");
   const urlInput = document.getElementById("urlInput");
@@ -423,11 +425,10 @@
       tabs: tabs.map(t => ({ id: t.id, url: t.url, title: t.title })),
       activeTabId
     };
-    localStorage.setItem("imperial_tabs_state", JSON.stringify(data));
+    localStorage.setItem("imperial_tabs_state_v5", JSON.stringify(data));
   }
 
   function renderTabs() {
-    // Limpiar pestañas visuales previas dejando el botón +
     document.querySelectorAll(".tab-item").forEach(el => el.remove());
 
     tabs.forEach(tab => {
@@ -474,8 +475,8 @@
     saveState();
   }
 
-  function createTab(initialUrl = "https://voice-generator.pages.dev/", existingId = null) {
-    const cleanUrl = normalizeUrl(initialUrl) || "https://voice-generator.pages.dev/";
+  function createTab(initialUrl = ELEVENLABS_URL, existingId = null) {
+    const cleanUrl = normalizeUrl(initialUrl) || ELEVENLABS_URL;
     const id = existingId || ("tab_" + Date.now() + "_" + Math.floor(Math.random() * 1000));
 
     const iframe = document.createElement("iframe");
@@ -532,7 +533,7 @@
   }
 
   newTabBtn.addEventListener("click", () => {
-    createTab("https://ttsmaker.com/");
+    createTab(ELEVENLABS_URL);
   });
 
   loadBtn.addEventListener("click", () => updateActiveTabUrl(urlInput.value));
@@ -561,10 +562,10 @@
     });
   });
 
-  // Restaurar pestañas guardadas o iniciar con 2 pestañas listas
+  // Iniciar con ElevenLabs en la pestaña principal
   (function init() {
     try {
-      const saved = JSON.parse(localStorage.getItem("imperial_tabs_state"));
+      const saved = JSON.parse(localStorage.getItem("imperial_tabs_state_v5"));
       if (saved && Array.isArray(saved.tabs) && saved.tabs.length > 0) {
         saved.tabs.forEach(t => createTab(t.url, t.id));
         if (saved.activeTabId && tabs.some(t => t.id === saved.activeTabId)) {
@@ -574,8 +575,8 @@
       }
     } catch (_) {}
 
+    createTab(ELEVENLABS_URL);
     createTab("https://voice-generator.pages.dev/");
-    createTab("https://ttsmaker.com/");
     switchTab(tabs[0].id);
   })();
 </script>
